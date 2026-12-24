@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lockdirect.co.uk/sitemap.xml
+Sitemap: https://www.lockdirect.co.uk/sitemap.xml
