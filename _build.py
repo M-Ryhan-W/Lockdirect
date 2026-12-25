@@ -7,7 +7,7 @@ Edit the text here (or in _content/ for the legal pages), run the script, and
 commit the result. Do not edit the .html files by hand: they get overwritten.
 Styles are in assets/site.css, the form and tracking in assets/site.js.
 
-To show a contact email in the footer and legal pages, set it when you run:
+The contact email shows in the footer, legal pages and business data. To use another:
 
     CONTACT_EMAIL=... python3 _build.py
 """
@@ -26,7 +26,7 @@ PHONE = "07397 389234"
 PHONE_LINK = "tel:+447397389234"
 PHONE_E164 = "+447397389234"
 WHATSAPP = "447397389234"
-EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
+EMAIL = os.environ.get("CONTACT_EMAIL", "lockdirect1@gmail.com").strip()
 GA_ID = "G-6XH4X9V6SV"
 TODAY = date.today()
 
@@ -595,6 +595,7 @@ business = ld({
     "@type": "Locksmith", "@id": f"{SITE}/#business", "name": "LockDirect", "legalName": "LockDirect Dispatch Ltd",
     "url": f"{SITE}/", "logo": f"{SITE}/assets/lockdirect-logo.png", "image": f"{SITE}/assets/share.png",
     "description": "24-hour emergency locksmiths across Greater Manchester for homes, cars and businesses.",
+    **({"email": EMAIL} if EMAIL else {}),
     "telephone": PHONE_E164, "priceRange": "From £79", "address": ADDRESS,
     "geo": {"@type": "GeoCoordinates", "latitude": 53.4808, "longitude": -2.2426},
     "areaServed": GM,
