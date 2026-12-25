@@ -505,7 +505,8 @@ def page(path, title, desc, main, schema=(), wa_text="Hi LockDirect, I need a lo
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{SITE}{path}">
 <meta name="theme-color" content="#d3111a">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -605,7 +606,7 @@ business = ld({
         for s in SERVICES]},
 })
 website = ld({"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "LockDirect",
-              "publisher": {"@id": f"{SITE}/#business"}, "inLanguage": "en-GB"})
+              "alternateName": ["Lock Direct", "lockdirect.co.uk"], "publisher": {"@id": f"{SITE}/#business"}, "inLanguage": "en-GB"})
 
 HOME_WA = "Hi LockDirect, I'm locked out"
 home = f"""{hero("Emergency locksmith in Manchester",
